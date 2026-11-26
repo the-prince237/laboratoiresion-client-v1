@@ -182,7 +182,7 @@ export const Contacts = () => {
           <a className='w-full min-w-fit sm:w-1/2' href="tel:+237693056263" target="_blank" rel="noopener noreferrer">
             <button className="group w-full relative inline-flex justify-between items-center gap-2 px-8 py-3 bg-linear-to-r from-blue-600 to-purple-600 rounded-full text-white font-medium overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-purple-500/25">
               <PhoneCall />
-              <span>+237 693 056 263</span>
+              <span>+237 691 464 709</span>
               <svg className="w-4 h-4 relative z-10 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
@@ -191,7 +191,7 @@ export const Contacts = () => {
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-white/20 to-transparent"></div>
             </button>
           </a>
-          <a className='w-full sm:w-1/2' href="tel:+237693056263" target="_blank" rel="noopener noreferrer">
+          <a className='w-full sm:w-1/2' href="tel:+237691464709" target="_blank" rel="noopener noreferrer">
             <button className="group w-full justify-between relative inline-flex items-center gap-2 px-8 py-3 bg-linear-to-r from-green-800  to-green-600 rounded-full text-white font-medium overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-purple-500/25">
               <BsWhatsapp />
               <span className="relative z-10">{t('whatsapp')}</span>
