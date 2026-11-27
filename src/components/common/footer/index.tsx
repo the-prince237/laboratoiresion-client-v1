@@ -2,10 +2,11 @@
 import React from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { FacebookIcon, InstagramIcon, LinkedinIcon, YoutubeIcon } from 'lucide-react';
+import { FacebookIcon, LinkedinIcon, YoutubeIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import Logo from '../logo';
+import { TiktokIcon } from '../icons';
 
 interface FooterLink {
 	title: string;
@@ -52,10 +53,10 @@ export function Footer() {
 		{
 			label: t('sections.social.label'),
 			links: [
-				{ title: 'Facebook', href: '#', anchor: true, icon: FacebookIcon },
-				{ title: 'Instagram', href: '#', anchor: true, icon: InstagramIcon },
+				{ title: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61595454561568&sfnsn=wa&mibextid=RUbZ1f', anchor: true, icon: FacebookIcon },
+				{ title: 'Tiktok', href: 'https://tiktok.com/laboratoiresion', anchor: true, icon: TiktokIcon },
 				{ title: 'Youtube', href: '#', anchor: true, icon: YoutubeIcon },
-				{ title: 'LinkedIn', href: '#', anchor: true, icon: LinkedinIcon },
+				{ title: 'LinkedIn', href: 'https://www.linkedin.com/company/laboratoire-sion-sarl/', anchor: true, icon: LinkedinIcon },
 			],
 		},
 	];

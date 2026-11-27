@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
-import { Title1 } from '../common';
-import { PhoneCall } from 'lucide-react';
+import { TiktokIcon, Title1 } from '../common';
+import { LinkedinIcon, PhoneCall } from 'lucide-react';
 import { BsWhatsapp } from 'react-icons/bs';
 
 export const Contacts = () => {
@@ -31,32 +31,28 @@ export const Contacts = () => {
       ),
       gradient: 'from-blue-600 to-blue-500',
       shadowColor: 'rgba(59, 130, 246, 0.5)',
-      link: 'https://web.facebook.com/profile.php?id=61580940000675',
+      link: 'https://www.facebook.com/profile.php?id=61595454561568&sfnsn=wa&mibextid=RUbZ1f',
       description: t('platforms.facebook')
     },
     {
       name: 'TikTok',
       icon: (
-        <svg viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7">
-          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-        </svg>
+        <TiktokIcon />
       ),
       gradient: 'from-pink-500 to-cyan-500',
       shadowColor: 'rgba(236, 72, 153, 0.5)',
-      link: 'https://www.tiktok.com/@laboratoires_sion',
+      link: 'https://tiktok.com/laboratoiresion',
       description: t('platforms.tiktok')
     },
     {
-      name: 'Instagram',
+      name: 'LinkedIn',
       icon: (
-        <svg viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.405a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
-        </svg>
+        <LinkedinIcon />
       ),
-      gradient: 'from-purple-600 via-pink-600 to-orange-500',
-      shadowColor: 'rgba(219, 39, 119, 0.5)',
-      link: 'https://www.instagram.com/laboratoires_sion/',
-      description: t('platforms.instagram')
+      gradient: 'from-blue-700 to-blue-500',
+      shadowColor: 'rgba(29, 78, 216, 0.5)',
+      link: 'https://www.linkedin.com/company/laboratoire-sion-sarl/',
+      description: t('platforms.linkedin')
     },
     {
       name: 'Email',

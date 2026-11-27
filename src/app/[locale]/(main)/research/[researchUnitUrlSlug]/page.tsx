@@ -116,7 +116,7 @@ export async function generateMetadata(
           '@type': 'Organization',
           name: 'Laboratoire Sion',
           sameAs: [
-            'https://www.facebook.com/profile.php?id=61580940000675',
+            'https://www.facebook.com/profile.php?id=61595454561568&sfnsn=wa&mibextid=RUbZ1f',
           ],
         },
         keywords: [

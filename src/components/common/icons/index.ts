@@ -1,0 +1,1 @@
+export { default as TiktokIcon } from './TiktokIcon';

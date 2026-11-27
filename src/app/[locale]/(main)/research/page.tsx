@@ -80,7 +80,7 @@ export async function generateMetadata({
             image,
         })) ,
         sameAs: [
-          'https://facebook.com/laboratoiresion',
+          'https://www.facebook.com/profile.php?id=61595454561568&sfnsn=wa&mibextid=RUbZ1f',
           'https://linkedin.com/company/laboratoiresion',
         ],
       }),
