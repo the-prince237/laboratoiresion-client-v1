@@ -1,12 +1,12 @@
 import React from 'react'
-import { getBlogSections } from '@/data/blogs'
+import { getBlogSections } from '@/lib/content/blogs'
 import { BlogSection } from '@/components'
 import { getLocale } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
 
 const Blogs = async () => {
   const locale = (await getLocale()) as Locale
-  const blogSections = getBlogSections(locale)
+  const blogSections = await getBlogSections(locale)
 
   return (
     <div className='pages padded flex flex-col gap-20'>

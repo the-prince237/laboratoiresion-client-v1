@@ -1,5 +1,6 @@
 import { LucideProps } from "lucide-react";
 import { IconType } from "react-icons";
+import type { PublicBlogSection } from "@/lib/content/types";
 
 export type ServiceCardProps = {
   title: string;
@@ -14,20 +15,9 @@ export type ServiceCardProps = {
   description: string;
 };
 
-export type BlogSectionProps = {
-  label: string;
-  tag: string;
-  Icon: IconType,
-  articles?: {
-      type: string;
-      title: string;
-      tag: string;
-      pdfPath: string;
-      image: string;
-      number: number;
-      date: string;
-      pages: number;
-      timeToRead: string;
-      resume: string;
-  }[];
-}
+/**
+ * Une section de blog telle que la reçoivent les composants d'affichage :
+ * déjà résolue dans la langue courante, avec son icône sous forme de nom
+ * (voir `@/lib/icons/registry`) pour rester sérialisable.
+ */
+export type BlogSectionProps = PublicBlogSection;

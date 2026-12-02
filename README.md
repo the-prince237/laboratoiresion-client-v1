@@ -20,6 +20,20 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Administration du contenu
+
+Le contenu éditorial (articles, examens, services, recherche, agences et
+coordonnées) est stocké dans MongoDB et se gère depuis `/admin`.
+
+```bash
+cp .env.example .env.local   # renseignez MONGODB_URI et ADMIN_SESSION_SECRET
+npm run db:setup             # crée les index
+npm run seed                 # importe le contenu existant (FR + EN)
+npm run create-admin         # crée le premier compte
+```
+
+Voir [docs/ADMINISTRATION.md](docs/ADMINISTRATION.md) pour le détail.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

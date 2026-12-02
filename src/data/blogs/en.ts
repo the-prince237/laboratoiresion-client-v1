@@ -1,4 +1,4 @@
-import { BlogSectionProps } from "@/components/types"
+import type { LegacyBlogSection } from "@/data/legacy-types"
 import { BiQuestionMark } from "react-icons/bi"
 import { GiGuards, GiLetterBomb } from "react-icons/gi"
 
@@ -175,7 +175,7 @@ const allArticles = {
   ],
 }
 
-export const blogSections: BlogSectionProps[] = [
+export const blogSections: LegacyBlogSection[] = [
   {
     label: "What's New at SION?",
     tag: 'quoi-de-neuf-sion',

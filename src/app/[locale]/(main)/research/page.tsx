@@ -2,7 +2,8 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation';
 import React from 'react'
-import { getResearchUnits } from '@/data/research'
+import { getResearchUnits } from '@/lib/content/research'
+import { resolveIcon } from '@/lib/icons/registry'
 import { getLocale, getTranslations } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
 
@@ -13,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'research' })
-  const researchUnits = getResearchUnits(locale as Locale)
+  const researchUnits = await getResearchUnits(locale as Locale)
   const prefix = locale === 'en' ? '/en' : ''
   const brand = locale === 'en' ? 'SION Laboratories' : 'Laboratoire Sion'
 
@@ -91,7 +92,7 @@ export async function generateMetadata({
 const page = async () => {
   const locale = (await getLocale()) as Locale
   const t = await getTranslations('research')
-  const localizedResearchUnits = getResearchUnits(locale)
+  const localizedResearchUnits = await getResearchUnits(locale)
   return (
     <div className='page relative flex flex-col'>
       <div id="units" className='padded-x padded-y flex flex-col items-center'>
@@ -107,10 +108,11 @@ const page = async () => {
                 urlSlug,
                 title,
                 short,
-                Icon,
+                icon,
                 route,
                 image,
                 imageAlt,}) => {
+                const Icon = resolveIcon(icon)
                 return (
                   <Link href={route} key={urlSlug}>
                     <div className='relative h-full overflow-hidden rounded-2xl border border-slate-700/50  p-4 backdrop-blur-xl transition-all duration-500 hover:scale-105 hover:border-slate-600/50 lg:p-8'>

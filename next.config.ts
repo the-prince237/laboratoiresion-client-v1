@@ -4,6 +4,12 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
+  experimental: {
+    serverActions: {
+      // Les téléversements de PDF et d'images passent par des actions serveur.
+      bodySizeLimit: '25mb',
+    },
+  },
   images: {
     remotePatterns: [
       {

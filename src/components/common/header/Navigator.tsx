@@ -6,17 +6,16 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from '@/components';
+} from '@/components/ui/navigation-menu';
 import React from 'react';
 import { getNavigationItems } from './data';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import type { Locale } from '@/i18n/routing';
+import type { BlogNavLink } from '@/lib/content/chrome';
 
-export const Navigator = () => {
-  const locale = useLocale() as Locale;
+export const Navigator = ({ blogLinks = [] }: { blogLinks?: BlogNavLink[] }) => {
   const t = useTranslations('header');
-  const navigationItems = getNavigationItems(locale, t);
+  const navigationItems = getNavigationItems(t, blogLinks);
   return (
     <NavigationMenu>
       <NavigationMenuList>

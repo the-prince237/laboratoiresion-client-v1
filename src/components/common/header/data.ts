@@ -1,14 +1,17 @@
-import { getBlogSections } from '@/data/blogs';
-import type { Locale } from '@/i18n/routing';
 import { Building, Dna, Gift, List, ListFilter, Newspaper, Package, Phone, PlusCircle, PlusSquare, Scan, SearchX } from 'lucide-react';
 import { BiHealth } from 'react-icons/bi';
 import { GiDoctorFace } from 'react-icons/gi';
+import { resolveIcon } from '@/lib/icons/registry';
+import type { BlogNavLink } from '@/lib/content/chrome';
 
 /**
  * `t` est la fonction de traduction du namespace "header"
  * (useTranslations('header') côté client).
+ *
+ * `blogLinks` provient de MongoDB : il est chargé par le layout serveur puis
+ * transmis en props, car l'en-tête est un composant client.
  */
-export const getNavigationItems = (locale: Locale, t: (key: string) => string) => [
+export const getNavigationItems = (t: (key: string) => string, blogLinks: BlogNavLink[] = []) => [
   // {
   //   title: 'Rencontrer Nos Médecins Partenaires',
   //   link: '/partners/prescribers',
@@ -75,10 +78,10 @@ export const getNavigationItems = (locale: Locale, t: (key: string) => string) =
   {
     title: t('nav.blog'),
     Icon: Newspaper,
-    links: getBlogSections(locale).map(({label, tag, Icon}) => ({
-      title: label,
-      link: `/blogs/${tag}`,
-      Icon
+    links: blogLinks.map(({ title, link, icon }) => ({
+      title,
+      link,
+      Icon: resolveIcon(icon),
     }))
   },
   {

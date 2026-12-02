@@ -1,12 +1,18 @@
 import { Contacts, Footer, Header } from "@/components";
+import { getSiteChrome } from "@/lib/content/chrome";
+import { getLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const locale = (await getLocale()) as Locale;
+  const { blogLinks, site } = await getSiteChrome(locale);
+
   return <>
-    <Header />
+    <Header blogLinks={blogLinks} />
     <div className="pt-20 overflow-x-hidden relative">
       {children}
     </div>
-    <Contacts />
-    <Footer />
+    <Contacts settings={site} />
+    <Footer socials={site.footerSocials} />
   </>;
 }

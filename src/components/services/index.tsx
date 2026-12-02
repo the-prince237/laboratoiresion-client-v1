@@ -2,22 +2,30 @@
 import { motion } from "framer-motion";
 import React from "react";
 import { ImagesSlider } from "./expansion-hero";
-import { useParams } from "next/navigation";
-import { getServices, ServiceTag } from "@/data/services";
-import { useLocale, useTranslations } from "next-intl";
-import type { Locale } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
+import { RichText } from "@/lib/rich-text";
+import { FALLBACK_HERO_IMAGE } from "@/lib/content/defaults";
+import type { PublicService } from "@/lib/content/types";
 import ServiceCard from "./service-card";
 import FAQ from "./faq";
 
 export * from './expansion-hero'
-export function ServiceHero() {
+
+/**
+ * Le service est chargé dans MongoDB par la page serveur puis transmis en props :
+ * ces composants sont des composants client (animations, état local) et ne
+ * peuvent pas interroger la base.
+ */
+export type ServiceSectionProps = { service: PublicService };
+
+export function ServiceHero({ service }: ServiceSectionProps) {
   const t = useTranslations('services');
-  const locale = useLocale() as Locale;
-  const serviceTag = useParams().serviceTag as ServiceTag;
-  const { title, description, images } = getServices(locale).find(s => s.tag === serviceTag)!;
+  const { title, description, images } = service;
+  // Le carrousel n'affiche rien tant qu'aucune image n'est chargée.
+  const heroImages = images.length > 0 ? images : [FALLBACK_HERO_IMAGE];
 
   return (
-    <ImagesSlider className="h-[40rem] bg-black" images={images}>
+    <ImagesSlider className="h-[40rem] bg-black" images={heroImages}>
       <motion.div
         initial={{
           opacity: 0,
@@ -34,13 +42,14 @@ export function ServiceHero() {
       >
         <div className="flex flex-col w-full items-center gap-9">
           <h2 className="text-4xl md:text-6xl text-white tracking-tighter text-center font-extralight">
-            {title}.
+            <RichText text={title} />.
           </h2>
-          <p className="text-gray-400 text-center text-sm padded-x max-w-2xl lg:text-lg">{description}
+          <p className="text-gray-400 text-center text-sm padded-x max-w-2xl lg:text-lg">
+            <RichText text={description} strongClassName="font-black text-white" />
           </p>
         </div>
         <button className="px-4 py-2 backdrop-blur-sm border bg-secondary/10 border-secondary/20 text-white mx-auto text-center rounded-full relative mt-4">
-          <span>{t.rich('examsIn', { service: () => title })}</span>
+          <span>{t.rich('examsIn', { service: () => <RichText text={title} /> })}</span>
           <div className="absolute inset-x-0  h-px -bottom-px bg-gradient-to-r w-3/4 mx-auto from-transparent via-primary to-transparent" />
         </button>
       </motion.div>
@@ -48,10 +57,8 @@ export function ServiceHero() {
   );
 }
 
-export function ServiceContent() {
-  const locale = useLocale() as Locale;
-  const serviceTag = useParams().serviceTag as ServiceTag;
-  const { title="", description="", items=[], children=<></>, faq = []} = getServices(locale).find(s => s.tag === serviceTag)?.content || {};
+export function ServiceContent({ service }: ServiceSectionProps) {
+  const { title, description, items, faq } = service.content;
 
   return (
     <section className="py-12 lg:py-28 xl:py-44 padded-x w-full flex flex-col items-center gap-12">
@@ -67,8 +74,6 @@ export function ServiceContent() {
           <ServiceCard key={index} {...item} index={index} />
       ))}
       </div>
-
-      {children}
 
       <FAQ faqs={faq} />
     </section>
