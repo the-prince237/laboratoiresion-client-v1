@@ -6,9 +6,10 @@ import { Minus, PlusIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { line } from '../../../public';
-import type { FaqItem } from '@/data/services';
+import { resolveIcon } from '@/lib/icons/registry';
+import type { PublicServiceFaq } from '@/lib/content/types';
 
-const FAQ = ({ faqs }: { faqs: FaqItem[]}) => {
+const FAQ = ({ faqs }: { faqs: PublicServiceFaq[]}) => {
   const t = useTranslations('services');
   const [opened, setOpened] = useState<number | null>(0);
   return (
@@ -19,7 +20,9 @@ const FAQ = ({ faqs }: { faqs: FaqItem[]}) => {
       </div>
 
       <div className='grid w-full grid-cols-1 lg:grid-cols-2 lg:gap-x-10 xl:gap-x-20'>
-        {faqs.map(({ question, answer, Icon }, index) => (
+        {faqs.map(({ question, answer, icon }, index) => {
+          const Icon = resolveIcon(icon);
+          return (
           <div
             key={index}
             className={cn(
@@ -52,7 +55,8 @@ const FAQ = ({ faqs }: { faqs: FaqItem[]}) => {
 
             <Image src={line} alt='line' className='absolute bottom-0 w-full' />
           </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

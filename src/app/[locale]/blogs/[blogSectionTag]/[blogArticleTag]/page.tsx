@@ -1,7 +1,7 @@
 import { PDFReader } from '@/components'
 import { CustomPageProps } from '@/types'
 import React from 'react'
-import { getBlogSections } from '@/data/blogs';
+import { getBlogArticle } from '@/lib/content/blogs';
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { Locale } from '@/i18n/routing';
 
@@ -11,8 +11,7 @@ const page = async ({ params }: CustomPageProps<{ blogSectionTag: string; blogAr
   const t = await getTranslations('blogs')
   const blogSectionTag = (await params)?.blogSectionTag
   const blogArticleTag = (await params)?.blogArticleTag
-  const blogSectionArticles = getBlogSections(locale).find(( { tag }) => tag === blogSectionTag)?.articles
-  const article = blogSectionArticles?.find(({ tag }) => tag === blogArticleTag)
+  const article = await getBlogArticle(locale, blogSectionTag, blogArticleTag)
   if(!article || !article.pdfPath) {
     return <div className='page padded'>
       <h2 className='text-2xl font-bold mb-6'>{t('articleNotFoundTitle')}</h2>

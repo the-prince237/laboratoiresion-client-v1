@@ -2,11 +2,11 @@
 import React from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { FacebookIcon, LinkedinIcon, YoutubeIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import Logo from '../logo';
-import { TiktokIcon } from '../icons';
+import { resolveIcon } from '@/lib/icons/registry';
+import type { PublicSocialLink } from '@/lib/content/types';
 
 interface FooterLink {
 	title: string;
@@ -21,7 +21,10 @@ interface FooterSection {
 	links: FooterLink[];
 }
 
-export function Footer() {
+/** `socials` vient de MongoDB, chargé par le layout serveur. */
+export type FooterProps = { socials?: PublicSocialLink[] };
+
+export function Footer({ socials = [] }: FooterProps) {
 	const t = useTranslations('footer');
 
 	const footerLinks: FooterSection[] = [
@@ -52,12 +55,12 @@ export function Footer() {
 		},
 		{
 			label: t('sections.social.label'),
-			links: [
-				{ title: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61595454561568&sfnsn=wa&mibextid=RUbZ1f', anchor: true, icon: FacebookIcon },
-				{ title: 'Tiktok', href: 'https://tiktok.com/laboratoiresion', anchor: true, icon: TiktokIcon },
-				{ title: 'Youtube', href: '#', anchor: true, icon: YoutubeIcon },
-				{ title: 'LinkedIn', href: 'https://www.linkedin.com/company/laboratoire-sion-sarl/', anchor: true, icon: LinkedinIcon },
-			],
+			links: socials.map((social) => ({
+				title: social.name,
+				href: social.url,
+				anchor: true,
+				icon: resolveIcon(social.icon),
+			})),
 		},
 	];
 

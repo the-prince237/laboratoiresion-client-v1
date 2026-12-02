@@ -4,8 +4,8 @@ import { Navigator } from './Navigator';
 import { Link } from '@/i18n/navigation';
 import { ChevronDown, Dna, Menu, X } from 'lucide-react';
 import { getNavigationItems } from './data';
-import { useLocale, useTranslations } from 'next-intl';
-import type { Locale } from '@/i18n/routing';
+import { useTranslations } from 'next-intl';
+import type { BlogNavLink } from '@/lib/content/chrome';
 import { cn } from '@/lib/utils';
 import { useRouter } from '@/i18n/navigation';
 import Logo from '../logo';
@@ -20,13 +20,12 @@ const ScientificResearchButton = () => {
   );
 };
 
-export const Header = () => {
+export const Header = ({ blogLinks = [] }: { blogLinks?: BlogNavLink[] }) => {
   const [opened, setOpened] = useState(false);
   const [openedSubMenu, setOpenenedSubMenu] = useState<null | string>(null);
   const router = useRouter();
-  const locale = useLocale() as Locale;
   const t = useTranslations('header');
-  const navigationItems = getNavigationItems(locale, t);
+  const navigationItems = getNavigationItems(t, blogLinks);
   return (
     <header className='fixed z-1000 m-auto flex h-fit w-full flex-col items-end font-sans'>
       <div className='z-100 relative flex min-h-16 w-full items-center justify-between bg-white/50 px-5 py-4 border-gray-200 border-0 border-b border-solid backdrop-blur-lg'>
@@ -35,7 +34,7 @@ export const Header = () => {
           <span className='font-bold'>{t('home')}</span>
         </Link>
         <div className='hidden items-center gap-5 xl:flex'>
-          <Navigator />
+          <Navigator blogLinks={blogLinks} />
           <div className='h-5 w-0.5 bg-black/50' />
           <div className='flex gap-3'>
             <ScientificResearchButton />

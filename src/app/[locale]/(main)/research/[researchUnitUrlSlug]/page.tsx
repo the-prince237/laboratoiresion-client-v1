@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import React from 'react'
-import { getResearchUnits } from '@/data/research';
+import { getResearchUnit } from '@/lib/content/research';
+import { getSiteSettings } from '@/lib/content/site';
+import { resolveIcon } from '@/lib/icons/registry';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { Locale } from '@/i18n/routing';
@@ -16,7 +18,7 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const locale = (await getLocale()) as Locale;
   const urlSlug = (await params).researchUnitUrlSlug;
-  const unit = getResearchUnits(locale).find(u => u.urlSlug === urlSlug )
+  const unit = await getResearchUnit(locale, urlSlug)
 
   const t = await getTranslations({ locale, namespace: 'research' });
   const brand = locale === 'en' ? 'SION Laboratories' : 'Laboratoire Sion';
@@ -134,13 +136,17 @@ export async function generateMetadata(
 const ResearchUnitPage = async ({ params }: ResearchUnitPageProps) => {
     const locale = (await getLocale()) as Locale;
     const { researchUnitUrlSlug } = await params;
-    const researchUnit = getResearchUnits(locale).find((item) => item.urlSlug === researchUnitUrlSlug)
+    const [researchUnit, site] = await Promise.all([
+      getResearchUnit(locale, researchUnitUrlSlug),
+      getSiteSettings(locale),
+    ])
 
     if(!researchUnit){
       return notFound()
     }
 
-    const { title, image, imageAlt, short, description, Icon } = researchUnit
+    const { title, image, imageAlt, short, description, icon } = researchUnit
+    const Icon = resolveIcon(icon)
 
     return (
       <div className='page'>
@@ -166,7 +172,7 @@ const ResearchUnitPage = async ({ params }: ResearchUnitPageProps) => {
           </div>
         </div>
 
-        <Contacts />
+        <Contacts settings={site} />
       </div>
     )
 }
