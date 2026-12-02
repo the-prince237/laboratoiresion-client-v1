@@ -1,9 +1,14 @@
-import { Suspense } from 'react';
 import { LoginForm } from './login-form';
 
 export const metadata = { title: 'Connexion | Administration SION' };
 
-export default function LoginPage() {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const { next } = await searchParams;
+
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-md rounded-2xl border bg-background p-8 shadow-sm">
@@ -17,9 +22,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <Suspense fallback={null}>
-          <LoginForm />
-        </Suspense>
+        <LoginForm next={next} />
       </div>
     </main>
   );

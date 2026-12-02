@@ -1,16 +1,20 @@
 'use client';
 
 import { useActionState, useEffect } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { AlertCircle, LogIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { loginAction, type LoginState } from './actions';
 
-export function LoginForm() {
+/**
+ * `next` est lu côté serveur par la page et transmis en props : recourir à
+ * `useSearchParams` ici ferait abandonner le prérendu du formulaire, qui
+ * n'apparaîtrait qu'après hydratation.
+ */
+export function LoginForm({ next }: { next?: string }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [state, formAction, pending] = useActionState<LoginState | undefined, FormData>(
     loginAction,
     undefined,
@@ -20,10 +24,9 @@ export function LoginForm() {
   // l'action, et `router.replace` laisse le middleware revalider la cible.
   useEffect(() => {
     if (state?.ok) {
-      const next = searchParams.get('next');
       router.replace(next?.startsWith('/admin') ? next : '/admin');
     }
-  }, [state?.ok, router, searchParams]);
+  }, [state?.ok, router, next]);
 
   return (
     <form action={formAction} className="flex flex-col gap-5">
